@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.name }} // Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="container">
+        <header>
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="button red"></span>
+                    <span class="button yellow"></span>
+                    <span class="button green"></span>
+                </div>
+                <span>root@satyam-portfolio: ~</span>
+            </div>
+            <div class="terminal-body">
+                <h1 class="line1">{{ data.name }}<span class="cursor">_</span></h1>
+                <h2 class="line2">{{ data.headline }}</h2>
+                <p class="introduction line3">{{ data.introduction }}</p>
+                <div class="contact-links line4">
+                    <a href="mailto:{{ data.contact.email }}" title="Email" target="_blank"><i class="fas fa-envelope"></i></a>
+                    <a href="{{ data.contact.linkedin }}" title="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="{{ data.contact.github }}" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="{{ data.contact.tryhackme }}" title="TryHackMe" target="_blank"><i class="fas fa-user-secret"></i></a>
+                    <a href="{{ data.contact.linktree }}" title="Linktree" target="_blank"><i class="fas fa-link"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section id="projects">
+                <h3><span class="prompt">></span> ls -l projects/</h3>
+                <div class="project-grid">
+                    {% for project in data.projects %}
+                    <a href="{{ project.link }}" target="_blank" rel="noopener noreferrer" class="project-card">
+                        <h4>{{ project.title }}</h4>
+                        <p class="project-description">{{ project.description }}</p>
+                        <p class="project-relevance"><span class="highlight">Relevance:</span> {{ project.relevance }}</p>
+                        <div class="project-tech">
+                            {% for item in project.tech %}
+                            <span>{{ item }}</span>
+                            {% endfor %}
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section id="skills">
+                <h3><span class="prompt">></span> cat skills.log</h3>
+                <div class="skills-grid">
+                    {% for category, skills_list in data.skills.items() %}
+                    <div class="skill-category">
+                        <h4>./{{ category }}</h4>
+                        <ul>
+                            {% for skill in skills_list %}
+                            <li>{{ skill }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            Made with &hearts; by {{ data.name }} 
+        </footer>
+    </div>
+</body>
+</html>
